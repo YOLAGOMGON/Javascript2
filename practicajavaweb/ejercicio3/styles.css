@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#app {
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.contador-container {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    min-width: 300px;
+}
+
+.valor {
+    font-size: 72px;
+    font-weight: bold;
+    margin: 30px 0;
+    transition: all 0.3s;
+}
+
+.controles {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-aumentar {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-aumentar:hover {
+    background: #45a049;
+}
+
+.btn-disminuir {
+    background: #f44336;
+    color: white;
+}
+
+.btn-disminuir:hover {
+    background: #da190b;
+}
+
+.btn-reiniciar {
+    background: #2196F3;
+    color: white;
+}
+
+.btn-reiniciar:hover {
+    background: #0b7dda;
+}
+
+/* Estilos según el valor */
+.valor.positivo {
+    color: #4CAF50;
+}
+
+.valor.negativo {
+    color: #f44336;
+}
+
+.valor.cero {
+    color: #666;
+}
+
+.valor.grande {
+    font-size: 96px;
+    color: #FF9800;
+}
+

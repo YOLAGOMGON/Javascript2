@@ -1,0 +1,151 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.estadisticas {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.stat {
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.stat-total {
+    background: #e3f2fd;
+    border-left: 4px solid #2196F3;
+}
+
+.stat-activos {
+    background: #e8f5e9;
+    border-left: 4px solid #4CAF50;
+}
+
+.stat-inactivos {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.stat-valor {
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+}
+
+.controles {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.btn {
+    padding: 10px 20px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-agregar {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-agregar:hover {
+    background: #45a049;
+}
+
+.elementos-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.elemento {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    background: #f9f9f9;
+}
+
+.elemento.activo {
+    background: #e8f5e9;
+    border-left: 4px solid #4CAF50;
+}
+
+.elemento.inactivo {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+}
+
+.elemento-nombre {
+    font-weight: bold;
+    color: #333;
+}
+
+.btn-toggle {
+    padding: 5px 15px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-right: 10px;
+}
+
+.btn-toggle.activar {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-toggle.desactivar {
+    background: #ff9800;
+    color: white;
+}
+
+.vacio {
+    text-align: center;
+    color: #666;
+    padding: 40px;
+}
+

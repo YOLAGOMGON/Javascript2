@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.controles {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-accion {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-accion:hover {
+    background: #45a049;
+}
+
+.btn-limpiar {
+    background: #f44336;
+    color: white;
+}
+
+.btn-limpiar:hover {
+    background: #da190b;
+}
+
+.historial-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.historial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #eee;
+}
+
+.historial-titulo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+.historial-contador {
+    background: #2196F3;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.historial-lista {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.accion-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    border-left: 4px solid #2196F3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accion-info {
+    flex: 1;
+}
+
+.accion-descripcion {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.accion-tiempo {
+    font-size: 12px;
+    color: #666;
+}
+
+.vacio {
+    text-align: center;
+    color: #666;
+    padding: 40px;
+}
+

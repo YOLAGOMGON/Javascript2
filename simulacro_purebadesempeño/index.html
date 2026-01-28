@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéManager - Sistema de Gestión Pokémon</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar hidden">
+        <div class="nav-container">
+            <h1 class="nav-logo">⚡ PokéManager</h1>
+            <div class="nav-links">
+                <a href="#" data-view="dashboard" class="nav-link">Dashboard</a>
+                <a href="#" data-view="catalog" class="nav-link">Catálogo</a>
+                <a href="#" data-view="collection" class="nav-link">Mi Colección</a>
+                <a href="#" data-view="teams" class="nav-link">Equipos</a>
+                <a href="#" data-view="profile" class="nav-link">Perfil</a>
+                <a href="#" data-view="admin" class="nav-link admin-only hidden">Admin</a>
+                <button id="logoutBtn" class="btn-logout">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main id="main-container">
+        <!-- Login View -->
+        <section id="login-view" class="view active">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2>⚡ PokéManager</h2>
+                    <p class="subtitle">Sistema de Gestión Pokémon</p>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Contraseña</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                    </form>
+
+                    <div class="login-divider">
+                        <span>o</span>
+                    </div>
+
+                    <button id="register-btn" class="btn btn-secondary">Registrar Nuevo Usuario</button>
+
+                    <div id="login-error" class="error-message hidden"></div>
+                </div>
+
+                <!-- Demo Users -->
+                <div class="demo-users">
+                    <h3>Usuarios de Prueba</h3>
+                    <div class="demo-user-list">
+                        <div class="demo-user" data-email="admin@pokemanager.com" data-password="admin123">
+                            <strong>Admin</strong><br>
+                            <small>admin@pokemanager.com / admin123</small>
+                        </div>
+                        <div class="demo-user" data-email="ash@pokemanager.com" data-password="trainer123">
+                            <strong>Entrenador 1</strong><br>
+                            <small>ash@pokemanager.com / trainer123</small>
+                        </div>
+                        <div class="demo-user" data-email="misty@pokemanager.com" data-password="trainer123">
+                            <strong>Entrenador 2</strong><br>
+                            <small>misty@pokemanager.com / trainer123</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register View -->
+        <section id="register-view" class="view hidden">
+            <div class="register-container">
+                <div class="register-card">
+                    <h2>Registrar Usuario</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Nombre</label>
+                            <input type="text" id="register-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Contraseña</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-role">Rol</label>
+                            <select id="register-role" required>
+                                <option value="trainer">Entrenador</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Registrar</button>
+                            <button type="button" id="back-to-login" class="btn btn-secondary">Volver</button>
+                        </div>
+                    </form>
+                    <div id="register-error" class="error-message hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view hidden">
+            <div class="dashboard-container">
+                <h2>Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Pokémon en Colección</h3>
+                        <p class="stat-number" id="stat-collection">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Equipos Creados</h3>
+                        <p class="stat-number" id="stat-teams">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pokémon Favoritos</h3>
+                        <p class="stat-number" id="stat-favorites">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog View -->
+        <section id="catalog-view" class="view hidden">
+            <div class="catalog-container">
+                <h2>Catálogo Pokémon</h2>
+                
+                <div class="catalog-controls">
+                    <div class="search-box">
+                        <input type="text" id="pokemon-search" placeholder="Buscar Pokémon...">
+                        <button id="search-btn" class="btn btn-primary">Buscar</button>
+                    </div>
+                    <div class="filter-box">
+                        <label for="type-filter">Filtrar por Tipo:</label>
+                        <select id="type-filter">
+                            <option value="">Todos los tipos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="loading-spinner" class="spinner hidden"></div>
+                <div id="error-message" class="error-message hidden"></div>
+                
+                <div id="pokemon-grid" class="pokemon-grid"></div>
+            </div>
+        </section>
+
+        <!-- Pokemon Detail Modal -->
+        <div id="pokemon-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="pokemon-detail"></div>
+            </div>
+        </div>
+
+        <!-- Collection View -->
+        <section id="collection-view" class="view hidden">
+            <div class="collection-container">
+                <h2>Mi Colección</h2>
+                <div id="collection-grid" class="pokemon-grid"></div>
+                <div id="empty-collection" class="empty-state hidden">
+                    <p>No tienes Pokémon en tu colección aún.</p>
+                    <a href="#" data-view="catalog" class="btn btn-primary">Explorar Catálogo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teams View -->
+        <section id="teams-view" class="view hidden">
+            <div class="teams-container">
+                <h2>Mis Equipos</h2>
+                <button id="create-team-btn" class="btn btn-primary">Crear Nuevo Equipo</button>
+                <div id="teams-list" class="teams-list"></div>
+            </div>
+        </section>
+
+        <!-- Create Team Modal -->
+        <div id="team-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3 id="team-modal-title">Crear Equipo</h3>
+                <form id="team-form">
+                    <div class="form-group">
+                        <label for="team-name">Nombre del Equipo</label>
+                        <input type="text" id="team-name" required>
+                    </div>
+                    <div id="team-pokemon-selection" class="team-selection"></div>
+                    <div id="team-pokemon-list" class="team-pokemon-list"></div>
+                    <button type="submit" class="btn btn-primary">Guardar Equipo</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Profile View -->
+        <section id="profile-view" class="view hidden">
+            <div class="profile-container">
+                <h2>Mi Perfil</h2>
+                <div class="profile-card">
+                    <div class="profile-info">
+                        <h3 id="profile-name"></h3>
+                        <p id="profile-email"></p>
+                        <p id="profile-role"></p>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <strong>Pokémon Registrados:</strong>
+                            <span id="profile-collection-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>Equipos Creados:</strong>
+                            <span id="profile-teams-count">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin View -->
+        <section id="admin-view" class="view hidden">
+            <div class="admin-container">
+                <h2>Panel Administrador</h2>
+                
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3>Total Usuarios</h3>
+                        <p class="stat-number" id="admin-total-users">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Pokémon Registrados</h3>
+                        <p class="stat-number" id="admin-total-pokemon">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Tipos Más Comunes</h3>
+                        <div id="admin-types-list"></div>
+                    </div>
+                </div>
+
+                <div class="admin-sections">
+                    <div class="admin-section">
+                        <h3>Entrenadores</h3>
+                        <div id="admin-trainers-list" class="admin-list"></div>
+                    </div>
+                    <div class="admin-section">
+                        <h3>Colecciones</h3>
+                        <div id="admin-collections-list" class="admin-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+

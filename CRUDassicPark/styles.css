@@ -1,0 +1,269 @@
+/* Estilos personalizados para CRUDassicPark */
+
+:root {
+    --color-tranquilo: #28a745;
+    --color-hambriento: #ffc107;
+    --color-agresivo: #dc3545;
+    --color-dormido: #6c757d;
+    --color-critico: #721c24;
+    --color-peligro-bajo: #17a2b8;
+    --color-peligro-medio: #fd7e14;
+    --color-peligro-alto: #e83e8c;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Tarjetas de dinosaurios */
+.dinosaurio-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.dinosaurio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Estados de dinosaurios */
+.dinosaurio-card.estado-tranquilo {
+    border-color: var(--color-tranquilo);
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+}
+
+.dinosaurio-card.estado-hambriento {
+    border-color: var(--color-hambriento);
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    animation: pulse 2s infinite;
+}
+
+.dinosaurio-card.estado-agresivo {
+    border-color: var(--color-agresivo);
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    animation: shake 0.5s infinite;
+}
+
+.dinosaurio-card.estado-dormido {
+    border-color: var(--color-dormido);
+    background: linear-gradient(135deg, #e2e3e5 0%, #d6d8db 100%);
+    opacity: 0.8;
+}
+
+.dinosaurio-card.estado-critico {
+    border-color: var(--color-critico);
+    background: linear-gradient(135deg, #f5c6cb 0%, #f1b0b7 100%);
+    animation: critical-pulse 1s infinite;
+}
+
+/* Animaciones */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes critical-pulse {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+    }
+    50% { 
+        box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+    }
+}
+
+/* Badges de estado */
+.badge-estado {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    text-transform: capitalize;
+}
+
+.badge-estado.tranquilo {
+    background-color: var(--color-tranquilo);
+}
+
+.badge-estado.hambriento {
+    background-color: var(--color-hambriento);
+    color: #000;
+}
+
+.badge-estado.agresivo {
+    background-color: var(--color-agresivo);
+}
+
+.badge-estado.dormido {
+    background-color: var(--color-dormido);
+}
+
+.badge-estado.critico {
+    background-color: var(--color-critico);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Badges de peligro */
+.badge-peligro.bajo {
+    background-color: var(--color-peligro-bajo);
+}
+
+.badge-peligro.medio {
+    background-color: var(--color-peligro-medio);
+}
+
+.badge-peligro.alto {
+    background-color: var(--color-peligro-alto);
+}
+
+/* Barra de energía */
+.energia-bar {
+    height: 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    background-color: #e9ecef;
+}
+
+.energia-fill {
+    height: 100%;
+    transition: width 0.5s ease, background-color 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.energia-fill.alta {
+    background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+}
+
+.energia-fill.media {
+    background: linear-gradient(90deg, #ffc107 0%, #fd7e14 100%);
+}
+
+.energia-fill.baja {
+    background: linear-gradient(90deg, #dc3545 0%, #c82333 100%);
+}
+
+/* Botones de acción */
+.btn-accion {
+    margin: 0.25rem;
+    transition: all 0.3s ease;
+}
+
+.btn-accion:hover {
+    transform: scale(1.05);
+}
+
+.btn-accion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Panel de estadísticas */
+.stat-card {
+    border-left: 4px solid;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateX(5px);
+}
+
+.stat-card.total {
+    border-left-color: #007bff;
+}
+
+.stat-card.criticos {
+    border-left-color: #dc3545;
+}
+
+.stat-card.peligro-alto {
+    border-left-color: #e83e8c;
+}
+
+.stat-card.energia-promedio {
+    border-left-color: #28a745;
+}
+
+/* Mensajes de alerta */
+.alert {
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Formulario */
+.form-control:focus,
+.form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dinosaurio-card {
+        margin-bottom: 1rem;
+    }
+    
+    .btn-accion {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+}
+
+/* Efectos de transición */
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Iconos de dinosaurios */
+.dinosaurio-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+

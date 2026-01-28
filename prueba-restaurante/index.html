@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ventas - Restaurante</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="bg-white shadow-md rounded-lg p-6 mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 text-center">
+                🍽️ Sistema de Ventas - Restaurante
+            </h1>
+        </header>
+
+        <!-- Sección de Gestión de Clientes -->
+        <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-semibold text-gray-800">👥 Gestión de Clientes</h2>
+                <button id="btn-nuevo-cliente" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">
+                    + Nuevo Cliente
+                </button>
+            </div>
+            
+            <!-- Selector de Cliente para la Venta -->
+            <div class="mb-4 p-4 bg-blue-50 rounded-lg">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Cliente para la Venta:</label>
+                <div class="flex gap-2">
+                    <select id="select-cliente" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Seleccionar Cliente...</option>
+                    </select>
+                    <button id="btn-gestionar-clientes" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                        Gestionar
+                    </button>
+                </div>
+                <p id="cliente-seleccionado" class="mt-2 text-sm text-gray-600"></p>
+            </div>
+            
+            <!-- Lista de Clientes -->
+            <div id="clientes-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Los clientes se cargarán dinámicamente -->
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Sección de Menú -->
+            <div class="lg:col-span-2">
+                <div class="bg-white shadow-md rounded-lg p-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Menú del Restaurante</h2>
+                    
+                    <!-- Filtros de Categoría -->
+                    <div class="mb-6 flex flex-wrap gap-2">
+                        <button class="categoria-btn px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition" data-categoria="todas">
+                            Todas
+                        </button>
+                        <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition" data-categoria="entradas">
+                            Entradas
+                        </button>
+                        <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition" data-categoria="platos">
+                            Platos Principales
+                        </button>
+                        <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition" data-categoria="bebidas">
+                            Bebidas
+                        </button>
+                        <button class="categoria-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition" data-categoria="postres">
+                            Postres
+                        </button>
+                    </div>
+
+                    <!-- Grid de Productos -->
+                    <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Los productos se cargarán dinámicamente con JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Carrito -->
+            <div class="lg:col-span-1">
+                <div class="bg-white shadow-md rounded-lg p-6 sticky top-4">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Carrito de Compras</h2>
+                    
+                    <!-- Lista de Items del Carrito -->
+                    <div id="carrito-items" class="mb-4 max-h-96 overflow-y-auto">
+                        <p class="text-gray-500 text-center py-8">El carrito está vacío</p>
+                    </div>
+
+                    <!-- Resumen de Totales -->
+                    <div class="border-t pt-4 mt-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-600">Subtotal:</span>
+                            <span id="subtotal" class="font-semibold">$0.00</span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-600">IVA (16%):</span>
+                            <span id="iva" class="font-semibold">$0.00</span>
+                        </div>
+                        <div class="flex justify-between mb-4 text-xl">
+                            <span class="font-bold text-gray-800">Total:</span>
+                            <span id="total" class="font-bold text-green-600">$0.00</span>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <button id="btn-limpiar" class="w-full bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition mb-2">
+                            Limpiar Carrito
+                        </button>
+                        <button id="btn-finalizar" class="w-full bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition">
+                            Finalizar Venta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Confirmación de Venta -->
+        <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Confirmar Venta</h3>
+                <div id="modal-content" class="mb-4">
+                    <!-- Contenido dinámico -->
+                </div>
+                <div class="flex gap-2">
+                    <button id="btn-confirmar" class="flex-1 bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition">
+                        Confirmar
+                    </button>
+                    <button id="btn-cancelar" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Cliente (Crear/Editar) -->
+        <div id="modal-cliente" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+                <h3 id="modal-cliente-titulo" class="text-2xl font-bold text-gray-800 mb-4">Nuevo Cliente</h3>
+                <form id="form-cliente" class="space-y-4">
+                    <input type="hidden" id="cliente-id" value="">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Nombre Completo *</label>
+                        <input type="text" id="cliente-nombre" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Teléfono *</label>
+                        <input type="tel" id="cliente-telefono" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                        <input type="email" id="cliente-email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Dirección</label>
+                        <textarea id="cliente-direccion" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div class="flex gap-2 pt-4">
+                        <button type="submit" class="flex-1 bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition">
+                            Guardar
+                        </button>
+                        <button type="button" id="btn-cancelar-cliente" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal de Lista de Clientes -->
+        <div id="modal-lista-clientes" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Lista de Clientes</h3>
+                    <button id="btn-cerrar-lista-clientes" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                </div>
+                <div id="lista-clientes-modal" class="space-y-2">
+                    <!-- Lista de clientes -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.controles-globales {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.btn-global {
+    padding: 12px 24px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-encender-todos {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-encender-todos:hover {
+    background: #45a049;
+}
+
+.btn-apagar-todos {
+    background: #f44336;
+    color: white;
+}
+
+.btn-apagar-todos:hover {
+    background: #da190b;
+}
+
+.interruptores-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.interruptor {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.interruptor:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.interruptor-nombre {
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.interruptor-switch {
+    width: 60px;
+    height: 30px;
+    background: #ccc;
+    border-radius: 15px;
+    position: relative;
+    margin: 0 auto;
+    transition: background 0.3s;
+}
+
+.interruptor-switch.encendido {
+    background: #4CAF50;
+}
+
+.interruptor-switch.apagado {
+    background: #ccc;
+}
+
+.interruptor-switch::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.3s;
+}
+
+.interruptor-switch.encendido::after {
+    transform: translateX(30px);
+}
+
+.interruptor-estado {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+}
+

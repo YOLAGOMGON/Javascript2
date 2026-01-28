@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tareas - Ejercicio Guiado</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container my-5">
+        <!-- Header -->
+        <header class="text-center mb-5">
+            <h1 class="display-4 mb-3 animate__animated animate__fadeInDown">📋 Gestión de Tareas</h1>
+            <p class="text-muted" id="userGreeting">Bienvenido</p>
+            <p class="text-muted small" id="lastAccess"></p>
+        </header>
+
+        <!-- Mensajes y estados -->
+        <div id="messageArea" class="alert alert-info d-none" role="alert"></div>
+        <div id="savingIndicator" class="alert alert-secondary d-none" role="alert">
+            <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+            Guardando...
+        </div>
+
+        <!-- Contador de sesión -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">📊 Estadísticas de Sesión</h5>
+                <p class="card-text">
+                    Tareas creadas en esta sesión: <strong id="sessionCounter">0</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Formulario para crear tareas -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">➕ Nueva Tarea</h5>
+            </div>
+            <div class="card-body">
+                <form id="taskForm">
+                    <div class="mb-3">
+                        <label for="taskTitle" class="form-label">Título de la tarea</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="taskTitle" 
+                            placeholder="Ej: Comprar leche"
+                            required
+                            autocomplete="off"
+                        >
+                        <div class="invalid-feedback">
+                            Por favor, ingresa un título válido.
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        Agregar Tarea
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="mb-3">
+            <div class="btn-group w-100" role="group">
+                <input type="radio" class="btn-check" name="filter" id="filterAll" value="all" checked>
+                <label class="btn btn-outline-primary" for="filterAll">Todas</label>
+
+                <input type="radio" class="btn-check" name="filter" id="filterPending" value="pending">
+                <label class="btn btn-outline-primary" for="filterPending">Pendientes</label>
+
+                <input type="radio" class="btn-check" name="filter" id="filterCompleted" value="completed">
+                <label class="btn btn-outline-primary" for="filterCompleted">Completadas</label>
+            </div>
+        </div>
+
+        <!-- Contenedor para listar tareas -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">📝 Lista de Tareas</h5>
+                <span class="badge bg-primary" id="taskCount">0 tareas</span>
+            </div>
+            <div class="card-body">
+                <div id="tasksContainer">
+                    <p class="text-muted text-center">No hay tareas aún. ¡Agrega tu primera tarea!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Módulos JavaScript -->
+    <script type="module" src="js/Task.js"></script>
+    <script type="module" src="js/StorageManager.js"></script>
+    <script type="module" src="js/TaskManager.js"></script>
+    <script type="module" src="js/DOMManager.js"></script>
+    <script type="module" src="js/App.js"></script>
+</body>
+</html>
+

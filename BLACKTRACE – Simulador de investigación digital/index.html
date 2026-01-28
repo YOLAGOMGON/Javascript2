@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACKTRACE - Simulador de Investigación Digital</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🔍 BLACKTRACE</h1>
+        <p>Simulador de Investigación Digital</p>
+    </header>
+    
+    <main>
+        <!-- Panel de Investigación -->
+        <section id="panel-investigacion" class="panel">
+            <h2>Panel de Investigación</h2>
+            
+            <!-- Formulario de búsqueda -->
+            <div class="formulario">
+                <input 
+                    type="text" 
+                    id="input-ip" 
+                    placeholder="Ingresa una dirección IP (ej: 192.168.1.100)"
+                    class="input-ip"
+                >
+                <button id="btn-rastrear" class="btn-rastrear">
+                    🔎 Rastrear IP
+                </button>
+            </div>
+            
+            <!-- Área de resultados -->
+            <div id="resultado" class="resultado"></div>
+            
+            <!-- Panel de casos -->
+            <div class="casos-section">
+                <h3>📋 Casos Registrados</h3>
+                <div id="lista-casos" class="lista-casos"></div>
+                <button id="btn-limpiar" class="btn-limpiar">🗑️ Limpiar Historial</button>
+            </div>
+            
+            <!-- Estadísticas -->
+            <div class="estadisticas">
+                <h3>📊 Estadísticas</h3>
+                <div id="stats" class="stats-content"></div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Aprendiendo JavaScript paso a paso 🚀</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

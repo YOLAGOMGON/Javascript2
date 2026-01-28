@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.recursos-container {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.recurso {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 5px;
+}
+
+.recurso:last-child {
+    margin-bottom: 0;
+}
+
+.recurso-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.recurso-nombre {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.recurso-valor {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.recurso-bajo .recurso-valor {
+    color: #f44336;
+}
+
+.recurso-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-recurso {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.btn-aumentar {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-aumentar:hover {
+    background: #45a049;
+}
+
+.btn-disminuir {
+    background: #f44336;
+    color: white;
+}
+
+.btn-disminuir:hover {
+    background: #da190b;
+}
+
+.btn-recurso:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.advertencia {
+    background: #fff3cd;
+    border: 2px solid #ff9800;
+    color: #856404;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+    font-weight: bold;
+    display: none;
+}
+
+.recurso-bajo .advertencia {
+    display: block;
+}
+
+.acciones-container {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.accion {
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accion-nombre {
+    font-weight: bold;
+    color: #333;
+}
+
+.btn-accion {
+    padding: 8px 16px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-accion:hover {
+    background: #0b7dda;
+}
+
+.btn-accion:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+

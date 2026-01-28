@@ -1,0 +1,15 @@
+{
+  "name": "crud-clientes",
+  "version": "1.0.0",
+  "description": "CRUD de clientes con JavaScript, HTML y CSS (Tailwind) - Sin Express",
+  "main": "server-simple.js",
+  "scripts": {
+    "start": "node server-simple.js",
+    "dev": "node server-simple.js"
+  },
+  "keywords": ["crud", "javascript", "json", "localStorage"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {}
+}
+
